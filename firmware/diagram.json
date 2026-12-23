@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Ankush Kumar - Wattlock",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -110, "left": 240, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-led", "id": "led_active", "top": 60, "left": 230, "attrs": { "color": "green", "label": "POWER ON" } },
+    { "type": "wokwi-led", "id": "led_trip", "top": 60, "left": 310, "attrs": { "color": "red", "label": "TRIP/ALERT" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 135, "left": 225, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 135, "left": 305, "attrs": { "value": "220" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 190, "left": 245, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -130, "left": -220, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_tamper", "top": 20, "left": -220, "attrs": { "color": "red", "label": "TAMPER" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 150, "left": -210, "attrs": { "volume": "0.5" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-25", "h-110", "v225" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-35", "h-345", "v175" ] ],
+    [ "oled1:SCL", "esp:D22", "yellow", [ "v-15", "h-115", "v45" ] ],
+    [ "oled1:SDA", "esp:D21", "blue", [ "v-10", "h-120", "v70" ] ],
+
+    [ "led_active:A", "esp:D27", "green", [ "v10", "h-260", "v-50" ] ],
+    [ "led_active:C", "r1:1", "black", [ "v10" ] ],
+    [ "r1:2", "esp:GND.2", "black", [ "h-130", "v-35" ] ],
+
+    [ "led_trip:A", "esp:D14", "red", [ "v10", "h-340", "v-40" ] ],
+    [ "led_trip:C", "r2:1", "black", [ "v10" ] ],
+    [ "r2:2", "esp:GND.2", "black", [ "h-210", "v-35" ] ],
+
+    [ "relay1:VCC", "esp:VIN", "red", [ "h-270", "v-35" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-120", "v-55" ] ],
+    [ "relay1:IN", "esp:D26", "green", [ "h-280", "v-135" ] ],
+
+    [ "pot1:VCC", "esp:3V3", "red", [ "v20", "h170", "v80" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v190", "h200" ] ],
+    [ "pot1:SIG", "esp:D34", "orange", [ "v110", "h160" ] ],
+
+    [ "btn_tamper:1.l", "esp:D33", "purple", [ "h20", "v20" ] ],
+    [ "btn_tamper:2.l", "esp:GND.1", "black", [ "h20", "v100" ] ],
+
+    [ "bz1:1", "esp:D25", "orange", [ "v-40", "h170" ] ],
+    [ "bz1:2", "esp:GND.1", "black", [ "v-20", "h170" ] ]
+  ],
+  "dependencies": {}
+}

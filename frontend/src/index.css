@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F4F3EF;
+    background-image: radial-gradient(#C8C7C0 1.25px, transparent 1.25px);
+    background-size: 18px 18px;
+    color: #111111;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+.brutal-card {
+  background-color: #FAF9F5;
+  border: 2.5px solid #111111;
+  box-shadow: 5px 5px 0px #111111;
+}
+
+.brutal-btn {
+  border: 2.5px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #111111;
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #111111;
+}
