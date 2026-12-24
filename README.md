@@ -6,8 +6,9 @@
 *Every socket in India can be a self-service business.*
 
 [![Hackathon](https://img.shields.io/badge/BALOON_HACKATHON_2.0-ROUND_2_PROTOTYPE-C8FF00?style=for-the-badge&labelColor=111111)](https://unstop.com)
-[![Wokwi](https://img.shields.io/badge/WOKWI_ESP32-LIVE_SIMULATION-00E5FF?style=for-the-badge&labelColor=111111)](https://wokwi.com/projects/484204572616182785)
-[![Stack](https://img.shields.io/badge/FASTAPI_+_REACT_+_MQTT-FF5500?style=for-the-badge&labelColor=111111)](#-technology-stack)
+[![Live App](https://img.shields.io/badge/LIVE_DEMO-VERCEL-00E5FF?style=for-the-badge&labelColor=111111)](https://wattlock-frontend-woad.vercel.app/)
+[![Wokwi](https://img.shields.io/badge/WOKWI_ESP32-HARDWARE_SIM-FF5500?style=for-the-badge&labelColor=111111)](https://wokwi.com/projects/484204572616182785)
+[![YouTube](https://img.shields.io/badge/DEMO_VIDEO-YOUTUBE-111111?style=for-the-badge&labelColor=C8FF00)](https://youtu.be/t-AeOK6vhJk)
 
 **Author:** Ankush Kumar • **Track:** Smartify the Physical World (Individual Entry)
 
@@ -15,14 +16,13 @@
 
 ---
 
-## Links
+## Live Links
 
 | Resource | URL |
 | :--- | :--- |
-| **Wokwi ESP32 Simulation** | [wokwi.com/projects/484204572616182785](https://wokwi.com/projects/484204572616182785) |
-| **User PWA & Owner Dashboard** | `https://<your-vercel-app>.vercel.app` *(Deploy from `frontend/`)* |
-| **Backend API (FastAPI + Docs)** | `https://<your-render-app>.onrender.com/docs` *(Deploy via `render.yaml`)* |
-| **Demo Video** | `<Add YouTube / Google Drive link>` |
+| **Live Web App (User PWA & Owner Dashboard)** | **[wattlock-frontend-woad.vercel.app](https://wattlock-frontend-woad.vercel.app/)** |
+| **Live Hardware Simulation (Wokwi ESP32)** | **[wokwi.com/projects/484204572616182785](https://wokwi.com/projects/484204572616182785)** |
+| **Demo Video (YouTube)** | **[youtu.be/t-AeOK6vhJk](https://youtu.be/t-AeOK6vhJk)** |
 
 ---
 
@@ -98,15 +98,6 @@ Open [wokwi.com/projects/484204572616182785](https://wokwi.com/projects/48420457
 * **Potentiometer:** Simulates live PZEM-004T load (`0W - 1600W`).
 * **Red `TAMPER` Button:** Triggers physical tamper alert and buzzer.
 * **Serial Monitor:** Paste any `WL:WL-01:...` Offline HMAC Token from the User PWA to unlock locally without MQTT.
-
----
-
-## Deployment (Free Tier)
-
-1. **Backend (Render):** Create a **Web Service** (Free plan) or Blueprint (`render.yaml`, configured with `plan: free`, `rootDir: backend`, `uvicorn main:app --host 0.0.0.0 --port $PORT`).
-2. **Frontend (Vercel):** Import the repository on Vercel with **Root Directory** = `frontend` (`vercel.json` included) and set:
-   * `VITE_API_URL` = `https://<your-render-service>.onrender.com`
-   * `VITE_WS_URL` = `wss://<your-render-service>.onrender.com/ws`
 
 ---
 
