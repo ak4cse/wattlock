@@ -79,11 +79,11 @@ export default function UserPWA({ sockets, tiers, selectedSocketId, setSelectedS
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 w-full">
       {/* Left Column: Hardware Node Card + Live OLED + QR */}
-      <div className="lg:col-span-5 space-y-5">
-        <div className="brutal-card p-5">
-          <div className="flex items-center justify-between mb-4">
+      <div className="xl:col-span-5 min-w-0 space-y-5">
+        <div className="brutal-card p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <span className="bg-wl-lime border-2 border-wl-ink px-2.5 py-0.5 font-mono text-xs font-bold uppercase">
               01 • RETROFIT POWER NODE
             </span>
@@ -93,7 +93,7 @@ export default function UserPWA({ sockets, tiers, selectedSocketId, setSelectedS
                 setSelectedSocketId(e.target.value);
                 setPendingOrder(null);
               }}
-              className="border-2 border-wl-ink bg-white px-2.5 py-1 font-mono text-xs font-bold focus:outline-none"
+              className="border-2 border-wl-ink bg-white px-2.5 py-1 font-mono text-xs font-bold max-w-full focus:outline-none"
             >
               {sockets.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -180,7 +180,7 @@ export default function UserPWA({ sockets, tiers, selectedSocketId, setSelectedS
       </div>
 
       {/* Right Column: Payment Flow OR Active Session */}
-      <div className="lg:col-span-7">
+      <div className="xl:col-span-7 min-w-0">
         {error && (
           <div className="mb-4 bg-wl-orange text-white border-2 border-wl-ink p-3 font-mono text-xs font-bold">
             ERROR: {error}

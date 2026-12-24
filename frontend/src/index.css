@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
   body {
     background-color: #F4F3EF;
     background-image: radial-gradient(#C8C7C0 1.25px, transparent 1.25px);

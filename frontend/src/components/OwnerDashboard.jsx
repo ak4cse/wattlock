@@ -59,11 +59,11 @@ export default function OwnerDashboard({ sockets, ledger, alerts, onRefresh }) {
       </div>
 
       {/* Live Socket Nodes + Built-in Demo Simulator */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {sockets.map((sock) => {
           const active = sock.active_session;
           return (
-            <div key={sock.id} className="brutal-card p-5 space-y-4">
+            <div key={sock.id} className="brutal-card p-4 sm:p-5 space-y-4 min-w-0">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="font-mono text-xs font-bold bg-wl-ink text-white px-2 py-0.5">
@@ -161,8 +161,8 @@ export default function OwnerDashboard({ sockets, ledger, alerts, onRefresh }) {
       </div>
 
       {/* Alerts + Settlement Ledger */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 brutal-card p-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <div className="xl:col-span-5 min-w-0 brutal-card p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-display text-2xl font-black uppercase">SECURITY & TRIP FEED</h3>
             <button onClick={onRefresh} className="brutal-btn bg-white p-1.5">
@@ -190,7 +190,7 @@ export default function OwnerDashboard({ sockets, ledger, alerts, onRefresh }) {
           </div>
         </div>
 
-        <div className="lg:col-span-7 brutal-card p-5 overflow-x-auto">
+        <div className="xl:col-span-7 min-w-0 brutal-card p-4 sm:p-5 overflow-x-auto">
           <h3 className="font-display text-2xl font-black uppercase mb-3">
             SETTLEMENT & PRO-RATA REFUND LEDGER
           </h3>
